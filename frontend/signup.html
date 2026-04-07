@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - Tutor Sphere</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="auth-page th-auth-modern">
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container navbar-content">
+            <div class="navbar-brand">
+                <i class="fas fa-book"></i> Tutor Sphere
+            </div>
+            <a href="landing.html" class="btn-secondary">Back to Home</a>
+        </div>
+    </nav>
+
+    <div class="auth-container">
+        <!-- Role Selection (Step 1) -->
+        <div id="roleSelection" class="auth-panel">
+            <h1>Join Tutor Sphere</h1>
+            <p class="subtitle">Select your role to get started</p>
+            <div class="role-selection">
+                <div class="role-card" data-role="student">
+                    <div class="role-icon">
+                        <i class="fas fa-book-open"></i>
+                    </div>
+                    <h3>Student</h3>
+                    <p>I want to find and book tutors</p>
+                    <button class="btn-primary role-btn">Choose Student</button>
+                </div>
+                <div class="role-card" data-role="tutor">
+                    <div class="role-icon">
+                        <i class="fas fa-chalkboard-user"></i>
+                    </div>
+                    <h3>Tutor</h3>
+                    <p>I want to teach and earn money</p>
+                    <button class="btn-primary role-btn">Choose Tutor</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Signup Form (Step 2) -->
+        <div id="signupForm" class="auth-panel" style="display: none;">
+            <h1>Create Your Account</h1>
+            <p class="subtitle">as <span id="roleDisplay"></span></p>
+            
+            <form id="signupFormElement" class="auth-form">
+                <div class="form-group">
+                    <label for="firstName">First Name</label>
+                    <input type="text" id="firstName" name="firstName" required placeholder="Enter your first name">
+                    <small class="error-msg"></small>
+                </div>
+
+                <div class="form-group">
+                    <label for="lastName">Last Name</label>
+                    <input type="text" id="lastName" name="lastName" required placeholder="Enter your last name">
+                    <small class="error-msg"></small>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" required placeholder="your@email.com">
+                    <small class="error-msg"></small>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" required placeholder="At least 8 characters">
+                    <small class="error-msg"></small>
+                </div>
+
+                <div class="form-group">
+                    <label for="confirmPassword">Confirm Password</label>
+                    <input type="password" id="confirmPassword" name="confirmPassword" required placeholder="Confirm your password">
+                    <small class="error-msg"></small>
+                </div>
+
+                <!-- Tutor-specific fields -->
+                <div id="tutorFields" style="display: none;">
+                    <div class="form-group">
+                        <label for="bio">Professional Bio</label>
+                        <textarea id="bio" name="bio" placeholder="Tell students about your experience and teaching style..." rows="4"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="hourlyRate">Hourly Rate ($)</label>
+                        <input type="number" id="hourlyRate" name="hourlyRate" min="10" max="500" placeholder="e.g., 25">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Subjects You Teach (select at least one)</label>
+                        <div class="subjects-grid">
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="subjects" value="1"> Mathematics
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="subjects" value="2"> English
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="subjects" value="3"> Science
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="subjects" value="4"> Physics
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="subjects" value="5"> Chemistry
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="subjects" value="6"> Biology
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="subjects" value="7"> History
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="subjects" value="8"> Geography
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="subjects" value="9"> Programming
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="subjects" value="10"> Art
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group checkbox-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="agreeTerms" name="agreeTerms" required>
+                        I agree to the Terms of Service and Privacy Policy
+                    </label>
+                </div>
+
+                <button type="submit" class="btn-primary btn-block">Create Account</button>
+                <button type="button" class="btn-link" id="backBtn">← Back to Role Selection</button>
+            </form>
+        </div>
+
+        <!-- Success Message -->
+        <div id="successMessage" class="auth-panel" style="display: none;">
+            <div class="success-icon">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <h1>Account Created Successfully!</h1>
+            <p>Welcome to Tutor Sphere, <span id="userName"></span>!</p>
+            <p class="subtitle">Your account has been created. You can now log in and start exploring.</p>
+            <a href="login.html" class="btn-primary btn-block">Go to Login</a>
+        </div>
+    </div>
+
+    <script src="js/auth.js"></script>
+</body>
+</html>

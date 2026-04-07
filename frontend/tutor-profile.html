@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tutor Profile - Tutor Sphere</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="th-dashboard-modern th-profile-modern">
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container navbar-content">
+            <div class="navbar-brand">
+                <i class="fas fa-book"></i> Tutor Sphere
+            </div>
+            <ul class="navbar-links">
+                <li><a href="student-dashboard.html" class="btn-secondary">Back to Dashboard</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container profile-page-container">
+        <!-- Profile Header -->
+        <div class="profile-header-section">
+            <div class="profile-header">
+                <div class="profile-avatar-large">
+                    <i class="fas fa-user-circle"></i>
+                </div>
+                <div class="profile-header-info">
+                    <h1 id="tutorName">Tutor Name</h1>
+                    <div class="profile-meta">
+                        <span class="rating">
+                            <i class="fas fa-star"></i>
+                            <span id="tutorRating">0.0</span> (based on <span id="reviewCount">0</span> reviews)
+                        </span>
+                        <span class="hourly-rate">
+                            <strong id="tutorRate">$0</strong>/hour
+                        </span>
+                    </div>
+                    <button id="bookBtn" class="btn-primary btn-lg">Book a Session</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="profile-content-grid">
+            <!-- Left Column -->
+            <div class="profile-left">
+                <!-- About Section -->
+                <div class="profile-section">
+                    <h2>About</h2>
+                    <p id="tutorBio">Professional bio will appear here...</p>
+                </div>
+
+                <!-- Subjects Section -->
+                <div class="profile-section">
+                    <h2>Subjects</h2>
+                    <div id="tutorSubjects" class="subjects-list">
+                        <!-- Subjects will be loaded here -->
+                    </div>
+                </div>
+
+                <!-- Availability Section -->
+                <div class="profile-section">
+                    <h2>Availability</h2>
+                    <div id="tutorAvailability" class="availability-list">
+                        <!-- Availability will be loaded here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column -->
+            <div class="profile-right">
+                <!-- Reviews Section -->
+                <div class="profile-section">
+                    <h2>Reviews</h2>
+                    <div id="tutorReviews" class="reviews-list">
+                        <!-- Reviews will be loaded here -->
+                        <div class="empty-state">
+                            <p>No reviews yet</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Booking Modal -->
+    <div id="bookingModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <button class="modal-close">&times;</button>
+            <h2>Book a Session with <span id="bookingTutorName"></span></h2>
+            <form id="bookingForm" class="auth-form">
+                <div class="form-group">
+                    <label for="bookingDate">Date</label>
+                    <input type="date" id="bookingDate" required>
+                    <small class="error-msg"></small>
+                </div>
+                <div class="form-group">
+                    <label for="bookingTime">Time</label>
+                    <input type="time" id="bookingTime" required>
+                    <small class="error-msg"></small>
+                </div>
+                <div class="form-group">
+                    <label for="bookingDuration">Duration (hours)</label>
+                    <select id="bookingDuration" required>
+                        <option value="">Select duration</option>
+                        <option value="1">1 hour</option>
+                        <option value="2">2 hours</option>
+                        <option value="3">3 hours</option>
+                        <option value="4">4 hours</option>
+                    </select>
+                    <small class="error-msg"></small>
+                </div>
+                <div class="form-group">
+                    <label for="bookingNotes">What would you like to focus on?</label>
+                    <textarea id="bookingNotes" rows="3" placeholder="Tell the tutor about your needs..."></textarea>
+                </div>
+                <div class="booking-total">
+                    <span>Total Cost:</span>
+                    <span id="bookingTotal" class="total-amount">$0.00</span>
+                </div>
+                <button type="submit" class="btn-primary btn-block">Confirm Booking</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/tutor-profile.js"></script>
+</body>
+</html>

@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tutor Dashboard - Tutor Sphere</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="th-dashboard-modern">
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container navbar-content">
+            <div class="navbar-brand">
+                <i class="fas fa-book"></i> Tutor Sphere
+            </div>
+            <ul class="navbar-links">
+                <li><a href="#" id="userGreeting">Hi, <span id="userName">Tutor</span></a></li>
+                <li><a href="logout.php" class="btn-secondary">Logout</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-menu">
+                <a href="#" class="menu-item active" data-section="overview">
+                    <i class="fas fa-chart-line"></i> Overview
+                </a>
+                <a href="#" class="menu-item" data-section="profile">
+                    <i class="fas fa-user"></i> My Profile
+                </a>
+                <a href="#" class="menu-item" data-section="availability">
+                    <i class="fas fa-calendar"></i> Availability
+                </a>
+                <a href="#" class="menu-item" data-section="bookings">
+                    <i class="fas fa-tasks"></i> Booking Requests
+                </a>
+                <a href="#" class="menu-item" data-section="earnings">
+                    <i class="fas fa-dollar-sign"></i> Earnings
+                </a>
+                <a href="#" class="menu-item" data-section="messages">
+                    <i class="fas fa-comment"></i> Messages
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="dashboard-content">
+            <!-- Overview Section -->
+            <section id="overviewSection" class="dashboard-section active">
+                <div class="section-header">
+                    <h1>Dashboard Overview</h1>
+                    <p>Welcome back! Here's your teaching summary</p>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon pending">
+                            <i class="fas fa-hourglass"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="pendingCount">0</h3>
+                            <p>Pending Requests</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon accepted">
+                            <i class="fas fa-check"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="upcomingCount">0</h3>
+                            <p>Upcoming Sessions</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon completed">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="avgRating">0.0★</h3>
+                            <p>Average Rating</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon earnings">
+                            <i class="fas fa-wallet"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="monthlyEarnings">$0</h3>
+                            <p>This Month's Earnings</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="overview-sections">
+                    <div class="overview-card">
+                        <h3>Recent Bookings</h3>
+                        <div id="recentBookings" class="bookings-list">
+                            <div class="empty-state">
+                                <p>No bookings yet</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="overview-card">
+                        <h3>Quick Actions</h3>
+                        <div class="quick-actions">
+                            <button class="btn-secondary action-btn" onclick="showSection('availability')">
+                                <i class="fas fa-calendar"></i> Update Availability
+                            </button>
+                            <button class="btn-secondary action-btn" onclick="showSection('profile')">
+                                <i class="fas fa-user"></i> Edit Profile
+                            </button>
+                            <button class="btn-secondary action-btn" onclick="showSection('bookings')">
+                                <i class="fas fa-tasks"></i> View Requests
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Profile Section -->
+            <section id="profileSection" class="dashboard-section">
+                <div class="section-header">
+                    <h1>My Profile</h1>
+                    <p>Manage your tutor profile information</p>
+                </div>
+
+                <div class="profile-card">
+                    <div class="profile-header">
+                        <div class="profile-avatar">
+                            <i class="fas fa-user-circle"></i>
+                        </div>
+                        <div class="profile-info">
+                            <h2 id="profileName">Tutor Name</h2>
+                            <p id="profileRating">Rating: <span id="profileRatingStar">0.0★</span></p>
+                        </div>
+                    </div>
+
+                    <form id="profileForm" class="profile-form">
+                        <div class="form-group">
+                            <label>First Name</label>
+                            <input type="text" id="profileFirstName" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Last Name</label>
+                            <input type="text" id="profileLastName" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Email</label>
+                            <input type="email" id="profileEmail" disabled>
+                        </div>
+                        <div class="form-group">
+                            <label>Professional Bio</label>
+                            <textarea id="profileBio" rows="4" placeholder="Tell students about your experience..."></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>Hourly Rate ($)</label>
+                            <input type="number" id="profileRate" min="10" max="500" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Subjects You Teach</label>
+                            <div class="subjects-grid">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="subjects" value="1"> Mathematics
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="subjects" value="2"> English
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="subjects" value="3"> Science
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="subjects" value="4"> Physics
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="subjects" value="5"> Chemistry
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="subjects" value="6"> Biology
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="subjects" value="7"> History
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="subjects" value="8"> Geography
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="subjects" value="9"> Programming
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="subjects" value="10"> Art
+                                </label>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn-primary">Save Profile</button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Availability Section -->
+            <section id="availabilitySection" class="dashboard-section">
+                <div class="section-header">
+                    <h1>Set Your Availability</h1>
+                    <p>Choose when you're available to teach</p>
+                </div>
+
+                <div class="availability-grid">
+                    <div class="day-availability">
+                        <h3>Monday</h3>
+                        <div class="time-inputs">
+                            <input type="time" class="start-time" data-day="1">
+                            <span>to</span>
+                            <input type="time" class="end-time" data-day="1">
+                            <label class="checkbox-label">
+                                <input type="checkbox" class="off-day" data-day="1"> Off
+                            </label>
+                        </div>
+                    </div>
+                    <div class="day-availability">
+                        <h3>Tuesday</h3>
+                        <div class="time-inputs">
+                            <input type="time" class="start-time" data-day="2">
+                            <span>to</span>
+                            <input type="time" class="end-time" data-day="2">
+                            <label class="checkbox-label">
+                                <input type="checkbox" class="off-day" data-day="2"> Off
+                            </label>
+                        </div>
+                    </div>
+                    <div class="day-availability">
+                        <h3>Wednesday</h3>
+                        <div class="time-inputs">
+                            <input type="time" class="start-time" data-day="3">
+                            <span>to</span>
+                            <input type="time" class="end-time" data-day="3">
+                            <label class="checkbox-label">
+                                <input type="checkbox" class="off-day" data-day="3"> Off
+                            </label>
+                        </div>
+                    </div>
+                    <div class="day-availability">
+                        <h3>Thursday</h3>
+                        <div class="time-inputs">
+                            <input type="time" class="start-time" data-day="4">
+                            <span>to</span>
+                            <input type="time" class="end-time" data-day="4">
+                            <label class="checkbox-label">
+                                <input type="checkbox" class="off-day" data-day="4"> Off
+                            </label>
+                        </div>
+                    </div>
+                    <div class="day-availability">
+                        <h3>Friday</h3>
+                        <div class="time-inputs">
+                            <input type="time" class="start-time" data-day="5">
+                            <span>to</span>
+                            <input type="time" class="end-time" data-day="5">
+                            <label class="checkbox-label">
+                                <input type="checkbox" class="off-day" data-day="5"> Off
+                            </label>
+                        </div>
+                    </div>
+                    <div class="day-availability">
+                        <h3>Saturday</h3>
+                        <div class="time-inputs">
+                            <input type="time" class="start-time" data-day="6">
+                            <span>to</span>
+                            <input type="time" class="end-time" data-day="6">
+                            <label class="checkbox-label">
+                                <input type="checkbox" class="off-day" data-day="6"> Off
+                            </label>
+                        </div>
+                    </div>
+                    <div class="day-availability">
+                        <h3>Sunday</h3>
+                        <div class="time-inputs">
+                            <input type="time" class="start-time" data-day="0">
+                            <span>to</span>
+                            <input type="time" class="end-time" data-day="0">
+                            <label class="checkbox-label">
+                                <input type="checkbox" class="off-day" data-day="0"> Off
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <button id="saveAvailabilityBtn" class="btn-primary">Save Availability</button>
+            </section>
+
+            <!-- Booking Requests Section -->
+            <section id="bookingsSection" class="dashboard-section">
+                <div class="section-header">
+                    <h1>Booking Requests</h1>
+                    <p>Manage incoming session requests</p>
+                </div>
+
+                <div class="bookings-tabs">
+                    <button class="tab-btn active" data-status="pending">Pending</button>
+                    <button class="tab-btn" data-status="accepted">Accepted</button>
+                    <button class="tab-btn" data-status="completed">Completed</button>
+                </div>
+
+                <div id="bookingRequestsList" class="bookings-list">
+                    <!-- Booking requests will be loaded here -->
+                    <div class="empty-state">
+                        <i class="fas fa-inbox"></i>
+                        <p>No pending requests</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Earnings Section -->
+            <section id="earningsSection" class="dashboard-section">
+                <div class="section-header">
+                    <h1>Earnings</h1>
+                    <p>Track your monthly income</p>
+                </div>
+
+                <div class="earnings-summary">
+                    <div class="earnings-card">
+                        <h3>This Month</h3>
+                        <p class="earnings-amount" id="thisMonthEarnings">$0.00</p>
+                    </div>
+                    <div class="earnings-card">
+                        <h3>Total Earnings</h3>
+                        <p class="earnings-amount" id="totalEarnings">$0.00</p>
+                    </div>
+                    <div class="earnings-card">
+                        <h3>Completed Sessions</h3>
+                        <p class="earnings-amount" id="completedSessions">0</p>
+                    </div>
+                </div>
+
+                <div id="earningsHistory" class="earnings-table">
+                    <!-- Earnings history will be loaded here -->
+                    <div class="empty-state">
+                        <p>No earnings yet</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Messages Section -->
+            <section id="messagesSection" class="dashboard-section">
+                <div class="section-header">
+                    <h1>Messages</h1>
+                    <p>Chat with your students</p>
+                </div>
+
+                <div class="messages-container">
+                    <div class="empty-state">
+                        <i class="fas fa-comment"></i>
+                        <p>No messages yet</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/tutor-dashboard.js"></script>
+</body>
+</html>
